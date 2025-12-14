@@ -100,18 +100,22 @@ async function makeRequest(options: RequestOptions, data: Uint8Array, log: Logge
       const chunks: Array<string> = [];
 
       res.on('data', d => {
-        log.debug(`statusCode: ${res.statusCode}`);
+        // log.debug(`statusCode: ${res.statusCode}`);
 
         const buff = d as Buffer;
         const buffStr = buff.toString('utf8');
-        log.debug(buffStr);
+        // log.debug(buffStr);
 
-        chunks.push(buffStr);
+        chunks.push(buffStr);       // Collect all chunks first; do not log partial payloads
       });
 
       res.on('end', () => {
-        const msg = chunks.join();
+        const msg = chunks.join('');
         let payload;
+
+        log.debug(`statusCode: ${res.statusCode}`); // Clean, per-request logging
+        log.debug(msg);
+
         if (res.statusCode === 200) {
           try {
             payload = JSON.parse(msg);
