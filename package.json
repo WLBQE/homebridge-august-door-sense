@@ -33,7 +33,7 @@
     "@typescript-eslint/parser": "^5.60.1",
     "eslint": "^8.44.0",
     "homebridge": "^1.6.1",
-    "homebridge-config-ui-x": "^4.50.4",
+    "homebridge-config-ui-x": "^5.30.2",
     "nodemon": "^2.0.22",
     "rimraf": "^5.0.1",
     "ts-node": "^10.9.1",
